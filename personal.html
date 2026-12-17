@@ -1,149 +1,129 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal</title>
+    <script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='en'&&l!=='es'){l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en'}var d=document.documentElement;d.lang=l;if(l==='es')d.className+=' lang-es'})();</script>
     <meta name="description" content="Personal hobbies, photos.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="personal.css">
 </head>
 
-<!-- Main Navigation (same as main site) -->
-<header class="main-header">
-    <a href="index.html" class="logo">Diego N. Medina</a>
-    <div class="hamburger" aria-label="Menu" role="button">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <nav class="center-nav">
-        <a href="index.html#current-projects">Projects</a>
-        <a href="index.html#resume">Resume</a>
-        <a href="index.html#research">Research</a>
-        <a href="index.html#personal">Personal</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-    <div class="social-nav">
-        <a href="https://orcid.org/0000-0002-3591-5951" aria-label="ORCID" title="ORCID"><i
-                class="fa-brands fa-orcid"></i></a>
-        <a href="https://www.youtube.com/@diegonapoleonmn" aria-label="YouTube" title="YouTube" target="_blank"><i
-                class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.instagram.com/diegonapoleonmn/" aria-label="Instagram" title="Instagram"><i
-                class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/diego-napoleon/" aria-label="LinkedIn" title="LinkedIn"><i
-                class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/diegonapoleonmn" aria-label="GitHub" title="GitHub"><i
-                class="fa-brands fa-github"></i></a>
-    </div>
-</header>
-<section class="section-blue" id="metas">
-    <div class="container">
-        <div class="section-header">
-            <h1>Metas no muy lejanas</h1>
+<body>
+    <!-- Main Navigation (same as main site) -->
+    <header class="main-header">
+        <a href="index.html" class="logo">Diego N. Medina</a>
+        <div class="hamburger" aria-label="Menu" role="button">
+            <span></span><span></span><span></span>
         </div>
-        <div class="option-grid">
-            <a class="option-card goal-card">
-                <div class="card-content">
-                    <h3>Nadar 20 km</h3>
-                    <p>Diciembre 2026</p>
-                </div>
-            </a>
-            <a class="option-card goal-card">
-                <div class="card-content">
-                    <h3>Correr 42 km</h3>
-                    <p>Mayo 2027</p>
-                </div>
-            </a>
-            <a class="option-card goal-card">
-                <div class="card-content">
-                    <h3>Presentar abstracts en la ACC y ACP</h3>
-                    <p>Abril 2027</p>
-                </div>
-            </a>
-            <a class="option-card goal-card">
-                <div class="card-content">
-                    <h3>Mejorar mi score NBME (USMLE Step 2 CK)</h3>
-                    <p></p>
-                </div>
-            </a>
-            <a class="option-card goal-card">
-                <div class="card-content">
-                    <h3>Publicar los artículos pendientes</h3>
-                    <p></p>
-                </div>
-            </a>
+        <nav class="center-nav">
+            <a href="index.html#current-projects"><span data-l="en">Projects</span><span data-l="es">Proyectos</span></a>
+            <a href="index.html#resume"><span data-l="en">Resume</span><span data-l="es">Trayectoria</span></a>
+            <a href="index.html#research"><span data-l="en">Research</span><span data-l="es">Investigación</span></a>
+            <a href="index.html#personal">Personal</a>
+            <a href="index.html#contact"><span data-l="en">Contact</span><span data-l="es">Contacto</span></a>
+        </nav>
+        <div class="social-nav">
+            <div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-set-lang="en" lang="en">EN</button><button type="button" data-set-lang="es" lang="es">ES</button></div>
+            <a href="https://orcid.org/0000-0002-3591-5951" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid"></i></a>
+            <a href="https://www.youtube.com/@diegonapoleonmn" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/diegonapoleonmn/" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/diego-napoleon/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         </div>
-    </div>
-</section>
+    </header>
 
-
-
-<!-- ########################## -->
-<!-- Mi cerebro de cloro (blog) -->
-<!-- ########################## -->
-
-<section id="blog" class="section-white">
-    <div class="container">
-        <div class="section-header">
-            <h2>Mi cerebro de cloro</h2>
-            <p>Blog personal</p>
+    <section class="section-blue" id="metas">
+        <div class="container">
+            <div class="section-header">
+                <h1><span data-l="en">Not-so-distant goals</span><span data-l="es">Metas no muy lejanas</span></h1>
+            </div>
+            <div class="option-grid">
+                <a class="option-card goal-card">
+                    <div class="card-content">
+                        <h3><span data-l="en">Run a marathon (42 km)</span><span data-l="es">Correr 42 km</span></h3>
+                        <p><span data-l="en">February 2027 · Arequipa</span><span data-l="es">Febrero 2027 · Arequipa</span></p>
+                    </div>
+                </a>
+                <a class="option-card goal-card">
+                    <div class="card-content">
+                        <h3><span data-l="en">Present abstracts at ACC and ACP</span><span data-l="es">Presentar abstracts en la ACC y ACP</span></h3>
+                        <p><span data-l="en">April 2027</span><span data-l="es">Abril 2027</span></p>
+                    </div>
+                </a>
+                <a class="option-card goal-card">
+                    <div class="card-content">
+                        <h3><span data-l="en">Raise my NBME score (USMLE Step 2 CK)</span><span data-l="es">Mejorar mi score NBME (USMLE Step 2 CK)</span></h3>
+                        <p></p>
+                    </div>
+                </a>
+                <a class="option-card goal-card">
+                    <div class="card-content">
+                        <h3><span data-l="en">Publish my pending papers</span><span data-l="es">Publicar los artículos pendientes</span></h3>
+                        <p></p>
+                    </div>
+                </a>
+            </div>
         </div>
-        <div class="links-grid">
+    </section>
 
+    <!-- ########################## -->
+    <!-- Mi cerebro de cloro (blog) -->
+    <!-- ########################## -->
 
-            <!-- <a href="/blog/#####00_NOMBRE#####.html" class="link-card">
-                <div class="card-image"><img src="blog/media/#####IMAGEN#####.jpg"></div>
-                <h4>##### TITULO#####</h4>
-            </a> -->
-
-            <a href="/blog/08roc.html" class="link-card">
-                <div class="card-image"><img src="blog/media/rocky.jpg"></div>
-                <h4>Gracias Rocky</h4>
-            </a>
-
-            <a href="/blog/07_mml.html" class="link-card">
-                <div class="card-image"><img src="blog/media/mml.jpg"></div>
-                <h4>Lo que aprendí en los 21 km de Lima</h4>
-            </a>
-
-            <a href="/blog/06_a_una.html" class="link-card">
-                <div class="card-image"><img src="blog/media/me_hosp.jpg"></div>
-                <h4>A una</h4>
-            </a>
-
-            <a href="/blog/05_me_funaron.html" class="link-card">
-                <div class="card-image"><img src="blog/media/emg.jpg"></div>
-                <h4>Me funaron</h4>
-            </a>
-
-            <a href="/blog/04_dificultades_internado.html" class="link-card">
-                <div class="card-image"><img src="blog/media/internado_hosp.jpg"></div>
-                <h4>Dificultades durante el internado</h4>
-            </a>
-
-            <a href="/blog/03_cuando_regreso.html" class="link-card">
-                <div class="card-image"><img src="blog/media/piscina_bnw.jpg"></div>
-                <h4>Pensamientos que vienen cuando vuelvo a nadar</h4>
-            </a>
-
-            <a href="/blog/02_sobre_el_deporte.html" class="link-card">
-                <div class="card-image"><img src="blog/media/sobre_deporte.jpg"></div>
-                <h4>Algo que el deporte me enseñó</h4>
-
-                <a href="/blog/01_dejando_competencias.html" class="link-card">
-                    <div class="card-image"><img src="blog/media/ultimo_torneo.jpg"></div>
-                    <h4>El día que dejé de competir</h4>
+    <section id="blog" class="section-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mi cerebro de cloro</h2>
+                <p><span data-l="en">Personal blog (in Spanish)</span><span data-l="es">Blog personal</span></p>
+            </div>
+            <div class="links-grid">
+                <a href="/blog/08roc.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/rocky.jpg" alt="Gracias Rocky"></div>
+                    <h4>Gracias Rocky</h4>
                 </a>
 
+                <a href="/blog/07_mml.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/mml.jpg" alt="Lo que aprendí en los 21 km de Lima"></div>
+                    <h4>Lo que aprendí en los 21 km de Lima</h4>
+                </a>
 
+                <a href="/blog/06_a_una.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/me_hosp.jpg" alt="A una"></div>
+                    <h4>A una</h4>
+                </a>
+
+                <a href="/blog/05_me_funaron.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/emg.jpg" alt="Me funaron"></div>
+                    <h4>Me funaron</h4>
+                </a>
+
+                <a href="/blog/04_dificultades_internado.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/internado_hosp.jpg" alt="Dificultades durante el internado"></div>
+                    <h4>Dificultades durante el internado</h4>
+                </a>
+
+                <a href="/blog/03_cuando_regreso.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/piscina_bnw.jpg" alt="Pensamientos que vienen cuando vuelvo a nadar"></div>
+                    <h4>Pensamientos que vienen cuando vuelvo a nadar</h4>
+                </a>
+
+                <a href="/blog/02_sobre_el_deporte.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/sobre_deporte.jpg" alt="Algo que el deporte me enseñó"></div>
+                    <h4>Algo que el deporte me enseñó</h4>
+                </a>
+
+                <a href="/blog/01_dejando_competencias.html" class="link-card">
+                    <div class="card-image"><img src="blog/media/ultimo_torneo.jpg" alt="El día que dejé de competir"></div>
+                    <h4>El día que dejé de competir</h4>
+                </a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>

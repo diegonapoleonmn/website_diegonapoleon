@@ -1,5 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- 0. Language switch (EN / ES), remembered between pages ---
+    const isEs = () => document.documentElement.classList.contains('lang-es');
+    const titleEl = document.querySelector('title');
+    const titleEn = titleEl ? titleEl.textContent : '';
+    function applyLang(lang) {
+        const root = document.documentElement;
+        root.classList.toggle('lang-es', lang === 'es');
+        root.lang = lang;
+        if (titleEl && titleEl.dataset.es) document.title = lang === 'es' ? titleEl.dataset.es : titleEn;
+        document.querySelectorAll('[data-ph-es]').forEach(el => {
+            if (!el.dataset.phEn) el.dataset.phEn = el.getAttribute('placeholder') || '';
+            el.setAttribute('placeholder', lang === 'es' ? el.dataset.phEs : el.dataset.phEn);
+        });
+        document.querySelectorAll('[data-title-es]').forEach(el => {
+            if (!el.dataset.titleEn) el.dataset.titleEn = el.getAttribute('title') || '';
+            el.setAttribute('title', lang === 'es' ? el.dataset.titleEs : el.dataset.titleEn);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    }
+    applyLang(isEs() ? 'es' : 'en');
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.dataset.setLang;
+            try { localStorage.setItem('lang', lang); } catch (e) { }
+            applyLang(lang);
+        });
+    });
+
     // --- 1. Sticky Header Effect ---
     const header = document.querySelector('.main-header');
     const hamburger = document.querySelector('.hamburger');
@@ -96,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navigator.clipboard.writeText(decodedEmail).then(() => {
                 // 3. Visual feedback: Change the text to "Copied!"
                 const originalText = this.innerHTML;
-                this.innerHTML = '<i class="fa-solid fa-check" style="color: #009984; margin-right: 5px;"></i> Copied!';
+                this.innerHTML = '<i class="fa-solid fa-check" style="color: #009984; margin-right: 5px;"></i> ' + (isEs() ? '¡Copiado!' : 'Copied!');
 
                 // 4. Reset the text back to normal after 2 seconds
                 setTimeout(() => {
@@ -138,9 +166,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Seamless AJAX fetch if a valid Formspree ID is set
             const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerText;
+            const originalText = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerText = "SENDING...";
+            submitBtn.innerText = isEs() ? "ENVIANDO..." : "SENDING...";
 
             const formData = new FormData(this);
             fetch(formAction, {
@@ -160,8 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             formContainer.innerHTML = `
                             <div style="text-align: center; padding: 40px; background: rgba(0, 245, 212, 0.05); border: 1px solid var(--clr-accent); border-radius: 8px; box-shadow: 0 0 20px rgba(0, 245, 212, 0.05); transition: opacity 0.5s ease;">
                                 <i class="fa-regular fa-paper-plane" style="font-size: 3rem; color: var(--clr-accent); margin-bottom: 20px; display: inline-block;"></i>
-                                <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: #fff; margin-bottom: 10px;">Message Sent!</h3>
-                                <p style="color: #aaa; font-size: 0.95rem; line-height: 1.6;">Thank you for reaching out, Dr. Medina. Your message has been sent successfully and he will get back to you shortly.</p>
+                                <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: #fff; margin-bottom: 10px;">${isEs() ? '¡Mensaje enviado!' : 'Message Sent!'}</h3>
+                                <p style="color: #aaa; font-size: 0.95rem; line-height: 1.6;">${isEs() ? 'Gracias por escribir. Tu mensaje fue enviado y Diego te responderá pronto.' : 'Thank you for reaching out. Your message has been sent, and Diego will get back to you soon.'}</p>
                             </div>
                         `;
                             formContainer.style.opacity = '1';
@@ -172,8 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
                 .catch(error => {
                     submitBtn.disabled = false;
-                    submitBtn.innerText = originalText;
-                    alert("Submission failed. Please verify your internet connection or email directly at diegonapoleon.dm@gmail.com.");
+                    submitBtn.innerHTML = originalText;
+                    alert(isEs() ? "No se pudo enviar. Revisa tu conexión a internet o escribe directamente a diegonapoleon.dm@gmail.com." : "Submission failed. Please verify your internet connection or email directly at diegonapoleon.dm@gmail.com.");
                 });
         });
     }
