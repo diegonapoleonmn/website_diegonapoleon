@@ -206,5 +206,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-});
+    // --- 7. Promo (banner, hero link, featured card) ---
+    // Anything with data-until disappears after that time; anything with data-from shows only after it.
+    const nowMs = Date.now();
+    document.querySelectorAll('[data-until]').forEach(el => {
+        const end = Date.parse(el.dataset.until);
+        if (!isNaN(end) && nowMs > end) el.remove();
+    });
+    document.querySelectorAll('[data-from]').forEach(el => {
+        const start = Date.parse(el.dataset.from);
+        if (!isNaN(start) && nowMs <= start) el.remove();
+    });
+    // The banner's × hides it for the rest of the visit
+    const promoBar = document.querySelector('.promo-bar');
+    if (promoBar) {
+        const promoKey = promoBar.dataset.promoKey || '1';
+        let closedKey = null;
+        try { closedKey = sessionStorage.getItem('promo-closed'); } catch (e) { }
+        if (closedKey === promoKey) promoBar.remove();
+        const promoClose = promoBar.querySelector('.promo-close');
+        if (promoClose) {
+            promoClose.addEventListener('click', () => {
+                try { sessionStorage.setItem('promo-closed', promoKey); } catch (e) { }
+                promoBar.remove();
+            });
+        }
+    }
 
+});

@@ -14,6 +14,11 @@
     --clr-accent-ink: #00806F;
     /* Darker teal for small text on white */
 
+    /* Promo colors (banner, featured card) */
+    --promo-bg: #0f1115;
+    --promo-ink: #e9eaee;
+    --promo-accent: #ff5a6e;
+
     /* Typography */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
@@ -761,5 +766,239 @@ html.lang-es .lang-switch [data-set-lang="es"] {
     .resume-image {
         max-width: 100%;
         padding: 0 10px;
+    }
+}
+
+/* ==========================================================================
+   Promo: bottom banner, hero link and featured card
+   (turn on/off and edit the texts in the website editor: Promo / banner)
+   ========================================================================== */
+.promo-dot {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--promo-accent);
+    margin-right: 0.45em;
+    vertical-align: middle;
+    position: relative;
+    top: -0.08em;
+}
+
+.promo-tag {
+    flex: none;
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--promo-accent);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px 9px;
+}
+
+.promo-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--promo-accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 8px 15px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.promo-offer {
+    color: var(--promo-accent);
+    font-weight: 600;
+}
+
+/* bottom banner */
+.promo-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 1100;
+    width: min(780px, calc(100% - 24px));
+    display: flex;
+    align-items: center;
+    background: var(--promo-bg);
+    color: var(--promo-ink);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-body);
+    animation: promo-in 0.5s ease 0.6s both;
+}
+
+.promo-bar-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 6px 11px 16px;
+    color: inherit;
+}
+
+.promo-bar-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.promo-bar-text strong {
+    font-weight: 600;
+}
+
+.promo-bar-desc {
+    opacity: 0.8;
+}
+
+.promo-bar-link:hover .promo-btn,
+.promo-card:hover .promo-btn {
+    transform: translateX(3px);
+}
+
+.promo-close {
+    flex: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    opacity: 0.55;
+    font-size: 1.35rem;
+    line-height: 1;
+    padding: 8px 14px 8px 6px;
+    cursor: pointer;
+}
+
+.promo-close:hover {
+    opacity: 1;
+}
+
+/* room at the bottom of the page so the banner never covers the last lines */
+body:has(> .promo-bar) .footer-bottom {
+    padding-bottom: 80px;
+}
+
+body:has(> .promo-bar) #blog {
+    padding-bottom: 7rem;
+}
+
+@keyframes promo-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* small link under the hero subtitle */
+.hero-promo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: -16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-promo:hover {
+    border-color: var(--promo-accent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* featured card at the top of Ongoing Projects */
+.promo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: var(--promo-bg);
+    color: var(--promo-ink);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 30px 34px;
+    margin-bottom: 48px;
+}
+
+.promo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(15, 17, 21, 0.25);
+}
+
+.promo-card h3 {
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: inherit;
+    margin: 12px 0 8px;
+}
+
+.promo-card p {
+    max-width: 640px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+.promo-card .promo-card-offer {
+    opacity: 1;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.promo-card .promo-btn {
+    padding: 12px 22px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    .promo-bar {
+        bottom: 10px;
+    }
+
+    .promo-bar-link {
+        gap: 10px;
+        padding-left: 14px;
+    }
+
+    .promo-bar .promo-tag,
+    .promo-bar-desc {
+        display: none;
+    }
+
+    .promo-bar-text {
+        font-size: 0.85rem;
+    }
+
+    .promo-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-bar {
+        animation: none;
     }
 }
